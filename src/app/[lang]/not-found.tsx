@@ -15,7 +15,7 @@ export default async function NotFound() {
   return (
     <section className="relative isolate flex min-h-[max(100svh,640px)] items-end overflow-hidden bg-ink text-paper">
       <Image
-        src="/images/hero-not-found.jpg"
+        src="/images/hero-not-found-yuan-up.jpg"
         alt=""
         fill
         priority

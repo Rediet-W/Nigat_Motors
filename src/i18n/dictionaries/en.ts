@@ -48,12 +48,12 @@ export const en = {
 
   /** Short descriptions for page hero photos (accessibility and SEO). */
   heroAlt: {
-    about: "Driver's view of a modern vehicle interior",
-    services: "Vehicle in a workshop during maintenance",
-    vehicles: "New vehicle on the road",
-    gallery: "Vehicles on display",
-    faqs: "Vehicle detail close-up",
-    contact: "Vehicle parked outside, ready for handover",
+    about: "BYD Seagull at the beach",
+    services: "BYD Yuan Up driving through a tunnel",
+    vehicles: "BYD Seagull parked in the city",
+    gallery: "BYD Leopard on a mountain road",
+    faqs: "Close-up of a BYD Leopard headlight",
+    contact: "BYD Yuan Up on a city road",
   },
 
   chat: {
@@ -62,16 +62,13 @@ export const en = {
   },
 
   home: {
-    why: {
-      eyebrow: "Why NF Car Importer",
-      title: "Why buy through us",
-    },
+    /** Accessible name for the row of proof points. */
+    proofLabel: "Why buy through NF Car Importer",
   },
 
   ctaBand: {
     title: "Found the vehicle you want? Talk to our team.",
     enquire: "Enquire",
-    faqs: "Common questions",
   },
 
   nav: {
@@ -96,10 +93,8 @@ export const en = {
   },
 
   hero: {
-    eyebrow: "Import · Electric · Parts",
     lineOne: "Drive",
     lineTwo: "The Future",
-    lead: "Bringing you closer to the vehicle you want — imported with care, delivered with confidence.",
     primary: "Explore vehicles",
     secondary: "Our services",
   },
@@ -143,9 +138,8 @@ export const en = {
       lead: "The models we import, led by electric and hybrid. Filter by body type or powertrain, then enquire about the one you want.",
     },
     featured: {
-      eyebrow: "Featured vehicles",
+      eyebrow: "Our models",
       title: "Models we import",
-      lead: "Electric and hybrid first: lower running costs and a quieter drive. Every model can be ordered to your preferences.",
       viewAll: "View all vehicles",
     },
     filters: {
@@ -164,6 +158,10 @@ export const en = {
       body: "Body type",
       powertrain: "Powertrain",
       range: "Range",
+      battery: "Battery",
+      engine: "Powertrain detail",
+      power: "Power",
+      dimensions: "Dimensions (L × W × H)",
       fuelEconomy: "Fuel economy",
       seats: "Seats",
       transmission: "Transmission",
@@ -177,7 +175,6 @@ export const en = {
     onOrder: "On order",
     onOrderLead: (lead: string) => `On order · ${lead}`,
     askAvailability: "Ask for availability",
-    photosSoon: "Photos coming soon",
     details: "View details",
     enquire: "Enquire",
     enquireAbout: (name: string) => `Enquire about the ${name}`,

@@ -21,7 +21,7 @@ export default async function AboutPage() {
         eyebrow={t.about.eyebrow}
         title={t.about.hero.title}
         lead={t.about.hero.lead}
-        image="/images/hero-about.jpg"
+        image="/images/hero-about-seagull.jpg"
         imageAlt={t.heroAlt.about}
         size="compact"
       />

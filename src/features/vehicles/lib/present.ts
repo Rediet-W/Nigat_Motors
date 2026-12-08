@@ -30,21 +30,25 @@ export function specRows(vehicle: VehicleModel, t: VehicleCopy, locale: Locale):
     !!vehicle.year && { label: t.specs.year, value: String(vehicle.year) },
     { label: t.specs.body, value: t.body[vehicle.body] },
     { label: t.specs.powertrain, value: t.powertrain[vehicle.powertrain] },
+    !!specs.engine && { label: t.specs.engine, value: specs.engine[locale] },
     !!specs.range && { label: t.specs.range, value: specs.range },
+    !!specs.battery && { label: t.specs.battery, value: specs.battery },
+    !!specs.power && { label: t.specs.power, value: specs.power },
     !!specs.fuelEconomy && { label: t.specs.fuelEconomy, value: specs.fuelEconomy },
     !!specs.seats && { label: t.specs.seats, value: String(specs.seats) },
     !!specs.transmission && { label: t.specs.transmission, value: specs.transmission[locale] },
+    !!specs.dimensions && { label: t.specs.dimensions, value: specs.dimensions },
   ];
   return rows.filter((row): row is SpecRow => !!row);
 }
 
-/** Up to three short facts for a card: range or economy, seats, transmission, else body + powertrain. */
+/** Up to three short facts for a card: range, economy or engine; battery or power; seats; topped up with powertrain + body. */
 export function keySpecs(vehicle: VehicleModel, t: VehicleCopy, locale: Locale): string[] {
   const { specs } = vehicle;
   const facts = [
-    specs.range ?? specs.fuelEconomy,
+    specs.range ?? specs.fuelEconomy ?? specs.engine?.[locale],
+    specs.battery ?? specs.power,
     specs.seats ? `${specs.seats} ${t.specs.seats.toLowerCase()}` : undefined,
-    specs.transmission?.[locale],
   ].filter((fact): fact is string => !!fact);
   if (facts.length >= 3) return facts.slice(0, 3);
   return [t.powertrain[vehicle.powertrain], t.body[vehicle.body], ...facts].slice(0, 3);

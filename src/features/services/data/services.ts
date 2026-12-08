@@ -7,12 +7,27 @@ import type { ProcessStep, Service } from "@/types";
  * automotive accessories and spare parts — plus after-sales support.
  * `SERVICES` is the English (en) data rendered by the site; `SERVICES_AM`
  * holds the matching Amharic (am) version with the same slugs and images.
+ *
+ * Each image is a real photograph (not a render) from BYD's own press
+ * material that shows what the service describes (or, for sales, a model
+ * NF Car Importer sells):
+ *   - Importing & sales: BYD Yuan Up on the road (BYD Denmark press kit,
+ *     Mynewsdesk; sold in Europe as the Atto 2)
+ *   - Electric & hybrid: BYD Seagull charging (BYD Denmark press kit,
+ *     Mynewsdesk; sold in Europe as the Dolphin Surf)
+ *   - Accessories & parts: BYD spare-parts logistics centre, Poland
+ *     (byd.com/pl news)
+ *   - After-sales: BYD Service workshop (byd.com/de press, Aftersales Award
+ *     2026). CONFIRM: the car on the lift is a BYD Seal (no badge visible);
+ *     swap for a photo of NF Car Importer's own garage when available.
+ * Use a new filename whenever an image changes so no cache keeps serving the
+ * old one.
  */
 export const SERVICES: Service[] = [
   {
     slug: "vehicle-importing-sales",
     title: "Vehicle Importing & Sales",
-    image: "/images/service-vehicle-sales.jpg",
+    image: "/images/service-sales-yuan-up-road.jpg",
     excerpt:
       "Sourcing and importing quality vehicles that meet your needs and preferences, with a clear, straightforward process.",
     overview: [
@@ -29,7 +44,7 @@ export const SERVICES: Service[] = [
   {
     slug: "electric-hybrid-vehicles",
     title: "Electric & Hybrid Vehicles",
-    image: "/images/category-electric.jpg",
+    image: "/images/service-electric-seagull-charging.jpg",
     excerpt:
       "Electric and hybrid vehicles including the BYD E7, Yuan Up, Seagull, Leopard, Sea Lion 06, Toyota Cross Hybrid and others.",
     overview: [
@@ -46,7 +61,7 @@ export const SERVICES: Service[] = [
   {
     slug: "accessories-spare-parts",
     title: "Accessories & Spare Parts",
-    image: "/images/service-parts.jpg",
+    image: "/images/service-parts-byd-warehouse.jpg",
     excerpt:
       "Automotive accessories and spare parts to keep your vehicle performing and personalised to you.",
     overview: [
@@ -63,7 +78,7 @@ export const SERVICES: Service[] = [
   {
     slug: "after-sales-support",
     title: "After-Sales Support",
-    image: "/images/service-maintenance.jpg",
+    image: "/images/service-aftersales-byd-workshop.jpg",
     excerpt:
       "Warranty and maintenance garage services to keep your vehicle running well after purchase.",
     overview: [
@@ -84,7 +99,7 @@ export const SERVICES_AM: Service[] = [
   {
     slug: "vehicle-importing-sales",
     title: "የተሽከርካሪ ማስመጣት እና ሽያጭ",
-    image: "/images/service-vehicle-sales.jpg",
+    image: "/images/service-sales-yuan-up-road.jpg",
     excerpt:
       "ፍላጎትዎን እና ምርጫዎን የሚያሟሉ ጥራት ያላቸውን ተሽከርካሪዎች በግልጽ እና ቀላል ሂደት እናፈላልጋለን፣ እናስመጣለን።",
     overview: [
@@ -101,7 +116,7 @@ export const SERVICES_AM: Service[] = [
   {
     slug: "electric-hybrid-vehicles",
     title: "የኤሌክትሪክ እና ሃይብሪድ ተሽከርካሪዎች",
-    image: "/images/category-electric.jpg",
+    image: "/images/service-electric-seagull-charging.jpg",
     excerpt:
       "BYD E7፣ Yuan Up፣ Seagull፣ Leopard፣ Sea Lion 06፣ Toyota Cross Hybrid እና ሌሎችንም ጨምሮ የኤሌክትሪክ እና ሃይብሪድ ተሽከርካሪዎች።",
     overview: [
@@ -118,7 +133,7 @@ export const SERVICES_AM: Service[] = [
   {
     slug: "accessories-spare-parts",
     title: "የመኪና መለዋወጫዎች እና ተጨማሪ ዕቃዎች",
-    image: "/images/service-parts.jpg",
+    image: "/images/service-parts-byd-warehouse.jpg",
     excerpt: "ተሽከርካሪዎ በጥሩ ሁኔታ እንዲሠራ እና እንደ ምርጫዎ እንዲሆን የመኪና መለዋወጫዎች እና ተጨማሪ ዕቃዎች።",
     overview: [
       "ተሽከርካሪዎን በጥሩ ሁኔታ እንዲጠብቁ እና በሚፈልጉት መንገድ እንዲያሟሉ የመኪና መለዋወጫዎችን እና ተጨማሪ ዕቃዎችን እናቀርባለን።",
@@ -134,7 +149,7 @@ export const SERVICES_AM: Service[] = [
   {
     slug: "after-sales-support",
     title: "ከሽያጭ በኋላ ድጋፍ",
-    image: "/images/service-maintenance.jpg",
+    image: "/images/service-aftersales-byd-workshop.jpg",
     excerpt: "ተሽከርካሪዎ ከተገዛ በኋላም በጥሩ ሁኔታ እንዲሠራ የዋስትና እና የጋራዥ ጥገና አገልግሎቶች።",
     overview: [
       "ድጋፋችን ተሽከርካሪዎን ከወሰዱ በኋላም ይቀጥላል። ተሽከርካሪዎ ደህንነቱ የተጠበቀ፣ አስተማማኝ እና በጥሩ ሁኔታ የሚሠራ እንዲሆን የዋስትና አገልግሎት እና የጋራዥ ጥገና አገልግሎቶችን እንሰጣለን።",

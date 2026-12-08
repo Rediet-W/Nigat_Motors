@@ -19,7 +19,7 @@ export default async function ContactPage() {
         eyebrow={t.contact.hero.eyebrow}
         title={t.contact.hero.title}
         lead={t.contact.hero.lead}
-        image="/images/hero-contact.jpg"
+        image="/images/hero-contact-yuan-up.jpg"
         imageAlt={t.heroAlt.contact}
         size="compact"
       />

@@ -2,15 +2,13 @@ import { Phone } from "lucide-react";
 import { ROUTES } from "@/constants/routes";
 import { getContact } from "@/constants/site";
 import { getI18n } from "@/i18n/server";
-import { ButtonLink, ChatLinks, Container, TextLink } from "@/components/ui";
+import { ButtonLink, ChatLinks, Container } from "@/components/ui";
 
 interface CtaBandProps {
   /** Enquiry topic to pre-select on the contact page (service or vehicle slug). */
   interest?: string;
   /** Pre-written WhatsApp message (e.g. naming a vehicle). */
   chatMessage?: string;
-  /** Show a link to the FAQs (used once, on the home page). */
-  showFaqLink?: boolean;
 }
 
 /**
@@ -18,7 +16,7 @@ interface CtaBandProps {
  * number, Telegram / WhatsApp and an "Enquire" button. The full enquiry form
  * lives on the Contact page only.
  */
-export async function CtaBand({ interest, chatMessage, showFaqLink }: CtaBandProps) {
+export async function CtaBand({ interest, chatMessage }: CtaBandProps) {
   const { locale, t } = await getI18n();
   const contact = getContact(locale);
 
@@ -34,11 +32,6 @@ export async function CtaBand({ interest, chatMessage, showFaqLink }: CtaBandPro
             <Phone aria-hidden className="size-4 text-accent" />
             {contact.phone}
           </a>
-          {showFaqLink && (
-            <TextLink href={ROUTES.faqs} className="mt-4 ml-8">
-              {t.ctaBand.faqs}
-            </TextLink>
-          )}
         </div>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <ChatLinks inverse message={chatMessage} />

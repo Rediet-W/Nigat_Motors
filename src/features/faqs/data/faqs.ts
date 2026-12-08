@@ -5,26 +5,100 @@ import type { FaqGroup } from "@/types";
  * FAQ content. `id` is the stable anchor for each group (the same in every
  * language).
  *
- * "Buying, payment & delivery" holds the questions buyers ask most. Their
- * answers MUST come from Nigat's sales team: an item whose `answer` is
- * `null` is hidden on the site, and a group with no answered items is hidden
- * too. CONFIRM each answer with concrete timeframes, steps, documents and
- * response times.
+ * Price, payment, warranty and delivery time hold the questions buyers ask
+ * most. Their answers are SAMPLE copy written to show the structure: they
+ * avoid exact figures, but each one still needs checking. CONFIRM every
+ * answer with Nigat's sales team (deposit amount, accepted payment methods,
+ * what the quote includes, warranty terms, lead times) before launch.
+ * An item whose `answer` is `null` is hidden on the site, and a group with
+ * no answered items is hidden too.
  */
 type DraftFaqGroup = Omit<FaqGroup, "items"> & { items: { question: string; answer: string | null }[] };
 
 const FAQ_GROUPS: Record<Locale, DraftFaqGroup[]> = {
   en: [
     {
-      id: "buying",
-      title: "Buying, payment & delivery",
+      id: "price",
+      title: "Price",
       items: [
-        { question: "How much does a vehicle cost?", answer: null },
-        { question: "How do I pay: deposit, bank transfer or financing?", answer: null },
-        { question: "Are customs duty and taxes included in the price?", answer: null },
-        { question: "How long does importing a vehicle take?", answer: null },
-        { question: "What warranty do I get?", answer: null },
-        { question: "Where can I see the car before buying?", answer: null },
+        {
+          question: "How much does a vehicle cost?",
+          answer:
+            "Where a price is confirmed it is shown on the model's page. For other models, call or message us and we will send you a written quote for the model and trim you want.",
+        },
+        {
+          question: "What does the price include?",
+          answer:
+            "Your quote lists everything you pay, including the vehicle, customs duty and taxes, so you know the full cost before you commit.",
+        },
+        {
+          question: "Do prices change?",
+          answer:
+            "Prices can change with exchange rates and duty. The price on your written quote is held for the period stated on it.",
+        },
+      ],
+    },
+    {
+      id: "payment",
+      title: "Payment",
+      items: [
+        {
+          question: "How do I pay?",
+          answer:
+            "Payment is made by bank transfer to Nigat Fanawi Trading PLC's company account. We never ask for payment to a personal account.",
+        },
+        {
+          question: "Do I need to pay a deposit?",
+          answer:
+            "For vehicles on order, a deposit confirms your order and the balance is paid before delivery. For vehicles in stock, you pay in full when you collect. We confirm the amounts in writing.",
+        },
+        {
+          question: "Can I pay in instalments or with a bank loan?",
+          answer:
+            "Ask our team about the options available for your purchase, including payment through your bank.",
+        },
+      ],
+    },
+    {
+      id: "warranty",
+      title: "Warranty",
+      items: [
+        {
+          question: "What warranty do I get?",
+          answer:
+            "Every vehicle comes with a warranty. Its length and what it covers depend on the model, and we give you the terms in writing when you buy.",
+        },
+        {
+          question: "Where is warranty work done?",
+          answer:
+            "Our after-sales team handles warranty service and maintenance at our garage, so you deal with the same company that sold you the car.",
+        },
+        {
+          question: "Is the battery of an electric vehicle covered?",
+          answer:
+            "Yes. Battery cover for electric and hybrid models is included in the warranty terms we give you, which state its length and conditions.",
+        },
+      ],
+    },
+    {
+      id: "delivery",
+      title: "Delivery time",
+      items: [
+        {
+          question: "How long until I get my vehicle?",
+          answer:
+            "Vehicles marked \"Available now\" can be handed over within days of payment. Vehicles on order usually take 6 to 10 weeks, depending on the model; each model page shows its typical lead time.",
+        },
+        {
+          question: "Will I know where my vehicle is while I wait?",
+          answer:
+            "Yes. We keep you updated at each step, from order to shipping, customs clearance and handover.",
+        },
+        {
+          question: "Where do I collect my vehicle?",
+          answer:
+            "You collect it from us in Addis Ababa, where we walk you through the vehicle and its documents.",
+        },
       ],
     },
     {
@@ -88,15 +162,84 @@ const FAQ_GROUPS: Record<Locale, DraftFaqGroup[]> = {
   ],
   am: [
     {
-      id: "buying",
-      title: "ግዢ፣ ክፍያ እና ርክክብ",
+      id: "price",
+      title: "ዋጋ",
       items: [
-        { question: "የተሽከርካሪ ዋጋ ስንት ነው?", answer: null },
-        { question: "እንዴት እከፍላለሁ፦ ቅድመ ክፍያ፣ የባንክ ዝውውር ወይስ ብድር?", answer: null },
-        { question: "የጉምሩክ ቀረጥ እና ታክስ በዋጋው ውስጥ ተካትቷል?", answer: null },
-        { question: "ተሽከርካሪ ለማስመጣት ምን ያህል ጊዜ ይወስዳል?", answer: null },
-        { question: "ምን ዓይነት ዋስትና አገኛለሁ?", answer: null },
-        { question: "ከመግዛቴ በፊት መኪናውን የት ማየት እችላለሁ?", answer: null },
+        {
+          question: "የተሽከርካሪ ዋጋ ስንት ነው?",
+          answer:
+            "ዋጋው የተረጋገጠ ከሆነ በሞዴሉ ገጽ ላይ ይታያል። ለሌሎች ሞዴሎች ይደውሉልን ወይም ይጻፉልን፤ ለሚፈልጉት ሞዴል እና ዓይነት የጽሑፍ የዋጋ ማቅረቢያ እንልክልዎታለን።",
+        },
+        {
+          question: "ዋጋው ምን ያካትታል?",
+          answer:
+            "የዋጋ ማቅረቢያው የሚከፍሉትን ሁሉ ይዘረዝራል፤ ተሽከርካሪውን፣ የጉምሩክ ቀረጥ እና ታክስን ጨምሮ። ስለዚህ ከመወሰንዎ በፊት ሙሉ ወጪውን ያውቃሉ።",
+        },
+        {
+          question: "ዋጋዎች ይለወጣሉ?",
+          answer:
+            "ዋጋዎች በምንዛሪ ተመን እና በቀረጥ ሊለወጡ ይችላሉ። በጽሑፍ የዋጋ ማቅረቢያዎ ላይ ያለው ዋጋ በላዩ ላይ ለተገለጸው ጊዜ ይጸናል።",
+        },
+      ],
+    },
+    {
+      id: "payment",
+      title: "ክፍያ",
+      items: [
+        {
+          question: "እንዴት እከፍላለሁ?",
+          answer:
+            "ክፍያ የሚፈጸመው በባንክ ዝውውር ወደ ንጋት ፋናዊ ትሬዲንግ ኃ.የተ.የግ.ማ. የድርጅት ሂሳብ ነው። ወደ ግል ሂሳብ እንዲከፍሉ በፍጹም አንጠይቅም።",
+        },
+        {
+          question: "ቅድመ ክፍያ መክፈል አለብኝ?",
+          answer:
+            "በትዕዛዝ ለሚመጡ ተሽከርካሪዎች ቅድመ ክፍያ ትዕዛዝዎን ያረጋግጣል፤ ቀሪው ከርክክብ በፊት ይከፈላል። ለተዘጋጁ ተሽከርካሪዎች ሲረከቡ ሙሉ ክፍያ ይፈጽማሉ። መጠኑን በጽሑፍ እናረጋግጥልዎታለን።",
+        },
+        {
+          question: "በክፍፍል ወይም በባንክ ብድር መክፈል እችላለሁ?",
+          answer: "በባንክዎ በኩል መክፈልን ጨምሮ ለግዢዎ ያሉትን አማራጮች ቡድናችንን ይጠይቁ።",
+        },
+      ],
+    },
+    {
+      id: "warranty",
+      title: "ዋስትና",
+      items: [
+        {
+          question: "ምን ዓይነት ዋስትና አገኛለሁ?",
+          answer:
+            "እያንዳንዱ ተሽከርካሪ ዋስትና አለው። የዋስትናው ጊዜ እና የሚሸፍነው እንደ ሞዴሉ ይለያያል፤ ሲገዙ ውሉን በጽሑፍ እንሰጥዎታለን።",
+        },
+        {
+          question: "የዋስትና አገልግሎት የት ይሰጣል?",
+          answer:
+            "ከሽያጭ በኋላ አገልግሎት ቡድናችን የዋስትና አገልግሎት እና ጥገናን በጋራዣችን ይሰጣል፤ መኪናውን ከሸጠልዎ ድርጅት ጋር ነው የሚሠሩት።",
+        },
+        {
+          question: "የኤሌክትሪክ ተሽከርካሪ ባትሪ በዋስትና ይሸፈናል?",
+          answer:
+            "አዎ። ለኤሌክትሪክ እና ሃይብሪድ ሞዴሎች የባትሪ ሽፋን በምንሰጥዎ የዋስትና ውል ውስጥ ተካትቷል፤ ጊዜውንና ሁኔታዎቹን ይገልጻል።",
+        },
+      ],
+    },
+    {
+      id: "delivery",
+      title: "የርክክብ ጊዜ",
+      items: [
+        {
+          question: "ተሽከርካሪዬን በምን ያህል ጊዜ እረከባለሁ?",
+          answer:
+            "\"አሁን ይገኛል\" የተባሉ ተሽከርካሪዎች ከክፍያ በኋላ በጥቂት ቀናት ውስጥ ይረከባሉ። በትዕዛዝ የሚመጡ ተሽከርካሪዎች እንደ ሞዴሉ ብዙውን ጊዜ ከ6 እስከ 10 ሳምንት ይወስዳሉ፤ እያንዳንዱ የሞዴል ገጽ የተለመደውን የመጠበቂያ ጊዜ ያሳያል።",
+        },
+        {
+          question: "በምጠብቅበት ጊዜ ተሽከርካሪዬ የት እንዳለ አውቃለሁ?",
+          answer: "አዎ። ከትዕዛዝ እስከ ጭነት፣ የጉምሩክ ሂደት እና ርክክብ ድረስ በእያንዳንዱ ደረጃ እናሳውቅዎታለን።",
+        },
+        {
+          question: "ተሽከርካሪዬን የት እረከባለሁ?",
+          answer: "አዲስ አበባ ከእኛ ይረከባሉ፤ ተሽከርካሪውን እና ሰነዶቹን እናስረዳዎታለን።",
+        },
       ],
     },
     {

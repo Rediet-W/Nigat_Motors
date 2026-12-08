@@ -39,7 +39,6 @@ export async function VehicleDetail({ vehicle }: { vehicle: VehicleModel }) {
                     index={index}
                     priority={index === 0}
                     sizes={index === 0 ? "(min-width: 1024px) 58vw, 100vw" : "(min-width: 1024px) 29vw, 50vw"}
-                    placeholderLabel={t.vehicles.photosSoon}
                     className={index === 0 ? "aspect-[16/10]" : "aspect-[4/3]"}
                   />
                 </li>

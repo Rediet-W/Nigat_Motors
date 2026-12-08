@@ -50,12 +50,12 @@ export const am: Dictionary = {
   },
 
   heroAlt: {
-    about: "የዘመናዊ ተሽከርካሪ ውስጣዊ ክፍል ከአሽከርካሪው እይታ",
-    services: "በጋራዥ ውስጥ ጥገና እየተደረገለት ያለ ተሽከርካሪ",
-    vehicles: "መንገድ ላይ ያለ አዲስ ተሽከርካሪ",
-    gallery: "ለእይታ የቀረቡ ተሽከርካሪዎች",
-    faqs: "የተሽከርካሪ ዝርዝር በቅርበት",
-    contact: "ለርክክብ ዝግጁ ሆኖ የቆመ ተሽከርካሪ",
+    about: "በባሕር ዳርቻ ያለ BYD Seagull",
+    services: "በዋሻ ውስጥ እየተጓዘ ያለ BYD Yuan Up",
+    vehicles: "በከተማ ውስጥ የቆመ BYD Seagull",
+    gallery: "በተራራ መንገድ ላይ ያለ BYD Leopard",
+    faqs: "የBYD Leopard የፊት መብራት በቅርበት",
+    contact: "በከተማ መንገድ ላይ ያለ BYD Yuan Up",
   },
 
   chat: {
@@ -64,16 +64,12 @@ export const am: Dictionary = {
   },
 
   home: {
-    why: {
-      eyebrow: "ለምን ኤንኤፍ የመኪና አስመጪ",
-      title: "ለምን በእኛ በኩል ይግዙ",
-    },
+    proofLabel: "ለምን በኤንኤፍ የመኪና አስመጪ በኩል ይግዙ",
   },
 
   ctaBand: {
     title: "የሚፈልጉትን ተሽከርካሪ አገኙ? ቡድናችንን ያነጋግሩ።",
     enquire: "ይጠይቁ",
-    faqs: "የተለመዱ ጥያቄዎች",
   },
 
   nav: {
@@ -98,10 +94,8 @@ export const am: Dictionary = {
   },
 
   hero: {
-    eyebrow: "ማስመጣት · ኤሌክትሪክ · መለዋወጫ",
     lineOne: "የወደፊቱን",
     lineTwo: "ያሽከርክሩ",
-    lead: "የሚፈልጉትን ተሽከርካሪ እናቀርብልዎታለን — በጥንቃቄ የሚመጣ፣ በእርግጠኝነት የሚረከቡት።",
     primary: "ተሽከርካሪዎችን ይመልከቱ",
     secondary: "አገልግሎቶቻችን",
   },
@@ -145,9 +139,8 @@ export const am: Dictionary = {
       lead: "የምናስመጣቸው ሞዴሎች፣ በኤሌክትሪክ እና ሃይብሪድ የሚመሩ። በዓይነት ወይም በኃይል ምንጭ ይለዩ፤ ከዚያም ስለሚፈልጉት ይጠይቁ።",
     },
     featured: {
-      eyebrow: "ተለይተው የቀረቡ ተሽከርካሪዎች",
+      eyebrow: "የእኛ ሞዴሎች",
       title: "የምናስመጣቸው ሞዴሎች",
-      lead: "ኤሌክትሪክ እና ሃይብሪድ ቅድሚያ፦ ዝቅተኛ የማንቀሳቀሻ ወጪ እና ጸጥ ያለ ጉዞ። እያንዳንዱ ሞዴል እንደ ምርጫዎ ሊታዘዝ ይችላል።",
       viewAll: "ሁሉንም ተሽከርካሪዎች ይመልከቱ",
     },
     filters: {
@@ -166,6 +159,10 @@ export const am: Dictionary = {
       body: "የአካል ዓይነት",
       powertrain: "የኃይል ምንጭ",
       range: "የጉዞ ርቀት",
+      battery: "ባትሪ",
+      engine: "የኃይል ሥርዓት ዝርዝር",
+      power: "ኃይል",
+      dimensions: "ልኬት (ርዝመት × ስፋት × ቁመት)",
       fuelEconomy: "የነዳጅ ፍጆታ",
       seats: "መቀመጫዎች",
       transmission: "ማርሽ",
@@ -179,7 +176,6 @@ export const am: Dictionary = {
     onOrder: "በትዕዛዝ",
     onOrderLead: (lead: string) => `በትዕዛዝ · ${lead}`,
     askAvailability: "ስለ ተገኝነት ይጠይቁ",
-    photosSoon: "ፎቶዎች በቅርቡ",
     details: "ዝርዝር ይመልከቱ",
     enquire: "ይጠይቁ",
     enquireAbout: (name: string) => `ስለ ${name} ይጠይቁ`,

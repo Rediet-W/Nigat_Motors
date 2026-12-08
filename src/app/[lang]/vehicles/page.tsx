@@ -21,7 +21,7 @@ export default async function VehiclesPage() {
         eyebrow={t.vehicles.hero.eyebrow}
         title={t.vehicles.hero.title}
         lead={t.vehicles.hero.lead}
-        image="/images/hero-vehicles.jpg"
+        image="/images/hero-vehicles-seagull.jpg"
         imageAlt={t.heroAlt.vehicles}
         size="compact"
       />

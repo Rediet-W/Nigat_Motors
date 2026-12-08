@@ -26,7 +26,7 @@ export default async function ServicesPage() {
         eyebrow={t.services.hero.eyebrow}
         title={t.services.hero.title}
         lead={t.services.hero.lead}
-        image="/images/hero-services.jpg"
+        image="/images/hero-services-yuan-up.jpg"
         imageAlt={t.heroAlt.services}
         video={SERVICES_HERO_VIDEO}
         size="compact"

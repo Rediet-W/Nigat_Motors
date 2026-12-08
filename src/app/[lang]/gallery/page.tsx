@@ -23,7 +23,7 @@ export default async function GalleryPage() {
       <PageHero
         eyebrow={t.gallery.hero.eyebrow}
         title={t.gallery.hero.title}
-        image="/images/hero-gallery.jpg"
+        image="/images/hero-gallery-leopard.jpg"
         imageAlt={t.heroAlt.gallery}
         size="compact"
       />

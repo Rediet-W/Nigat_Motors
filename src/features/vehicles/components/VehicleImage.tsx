@@ -9,18 +9,16 @@ interface VehicleImageProps {
   /** Which photo to show (0 = card photo). */
   index?: number;
   sizes: string;
-  /** Text shown on the placeholder while real photos are pending. */
-  placeholderLabel: string;
   priority?: boolean;
   className?: string;
 }
 
 /**
- * A model's photo, or, until Nigat's own photos arrive, a branded placeholder
- * naming the model. Stock photos of other cars are deliberately not used:
- * the picture must match the vehicle being sold.
+ * A model's official manufacturer photo, or a branded tile naming the model
+ * when no official photo is on file. Stock photos of other cars are
+ * deliberately never used: the picture must match the vehicle being sold.
  */
-export function VehicleImage({ vehicle, locale, index = 0, sizes, placeholderLabel, priority, className }: VehicleImageProps) {
+export function VehicleImage({ vehicle, locale, index = 0, sizes, priority, className }: VehicleImageProps) {
   const photo = vehicle.images[index];
 
   return (
@@ -31,10 +29,7 @@ export function VehicleImage({ vehicle, locale, index = 0, sizes, placeholderLab
         <div className="absolute inset-0 flex flex-col justify-between p-6 text-paper">
           <div aria-hidden className="motion-loop absolute inset-0 -z-10 bg-steel-blue/20" />
           <span className="type-eyebrow text-accent">{vehicle.make}</span>
-          <div>
-            <p className="type-h3 text-balance">{vehicle.model}</p>
-            <p className="mt-2 text-sm text-silver">{placeholderLabel}</p>
-          </div>
+          <p className="type-h3 text-balance">{vehicle.model}</p>
         </div>
       )}
     </div>

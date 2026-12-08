@@ -10,6 +10,8 @@ import { ROUTES } from "./routes";
  * adds the `/am` prefix when rendering in Amharic.
  */
 export function getNavigation(locale: Locale) {
+  // Order everywhere (header, mobile menu, footer): Home, About, Services,
+  // Vehicles, FAQs, Contact.
   const { nav } = getDictionary(locale);
 
   const serviceLinks: NavLink[] = getServices(locale).map((service) => ({
@@ -22,9 +24,9 @@ export function getNavigation(locale: Locale) {
 
   const main: NavItem[] = [
     { label: nav.home, href: ROUTES.home },
-    { label: nav.vehicles, href: ROUTES.vehicles },
-    { label: nav.services, href: ROUTES.services, children: serviceLinks },
     { label: nav.about, href: ROUTES.about },
+    { label: nav.services, href: ROUTES.services, children: serviceLinks },
+    { label: nav.vehicles, href: ROUTES.vehicles },
     ...gallery,
     { label: nav.faqs, href: ROUTES.faqs },
     { label: nav.contact, href: ROUTES.contact },
@@ -32,8 +34,9 @@ export function getNavigation(locale: Locale) {
 
   const footerExplore: NavLink[] = [
     { label: nav.home, href: ROUTES.home },
-    { label: nav.vehicles, href: ROUTES.vehicles },
     { label: nav.about, href: ROUTES.about },
+    { label: nav.services, href: ROUTES.services },
+    { label: nav.vehicles, href: ROUTES.vehicles },
     ...gallery,
     { label: nav.faqs, href: ROUTES.faqs },
     { label: nav.contact, href: ROUTES.contact },

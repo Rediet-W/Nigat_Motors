@@ -19,7 +19,7 @@ export default async function FaqsPage() {
       <PageHero
         eyebrow={t.faqs.hero.eyebrow}
         title={t.faqs.hero.title}
-        image="/images/hero-faqs.jpg"
+        image="/images/hero-faqs-leopard.jpg"
         imageAlt={t.heroAlt.faqs}
         size="compact"
       />

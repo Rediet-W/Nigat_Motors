@@ -1,4 +1,4 @@
-import { ButtonLink, Container, Eyebrow, TextLink } from "@/components/ui";
+import { ButtonLink, Container, TextLink } from "@/components/ui";
 import { ROUTES } from "@/constants/routes";
 import { getI18n } from "@/i18n/server";
 import { HERO_SLIDE_DURATION, HERO_SLIDES } from "../data/hero-slides";
@@ -6,7 +6,7 @@ import { HeroBackdrop } from "./HeroBackdrop";
 
 /**
  * Full-viewport opener: a rotating video/photo backdrop behind one fixed,
- * minimal composition (eyebrow, headline, one line of copy, two actions).
+ * minimal composition: one line (the headline) and two actions.
  */
 export async function HeroSection() {
   const { t } = await getI18n();
@@ -21,26 +21,20 @@ export async function HeroSection() {
 
       <Container className="flex flex-1 flex-col justify-end pt-(--header-height) pb-10 lg:pb-14">
         <div className="max-w-[64rem]">
-          <Eyebrow inverse className="mb-8 animate-rise">
-            {t.hero.eyebrow}
-          </Eyebrow>
           <h1 className="type-display-xl">
             <span className="block overflow-hidden pb-[0.04em]">
-              <span className="block animate-rise [animation-delay:120ms]">
+              <span className="block animate-rise">
                 {t.hero.lineOne}
               </span>
             </span>{" "}
             {/* The space keeps the two lines as separate words ("Drive The Future") for search engines and screen readers. */}
             <span className="block overflow-hidden pb-[0.04em]">
-              <span className="block animate-rise [animation-delay:240ms]">
+              <span className="block animate-rise [animation-delay:120ms]">
                 {t.hero.lineTwo}<span className="text-accent">.</span>
               </span>
             </span>
           </h1>
-          <p className="type-lead mt-8 max-w-[30rem] animate-rise text-silver [animation-delay:360ms]">
-            {t.hero.lead}
-          </p>
-          <div className="mt-10 flex animate-rise flex-wrap items-center gap-x-10 gap-y-6 [animation-delay:480ms]">
+          <div className="mt-10 flex animate-rise flex-wrap items-center gap-x-10 gap-y-6 [animation-delay:240ms]">
             <ButtonLink href={ROUTES.vehicles}>{t.hero.primary}</ButtonLink>
             <TextLink href={ROUTES.services}>{t.hero.secondary}</TextLink>
           </div>
